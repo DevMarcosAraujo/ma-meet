@@ -1,0 +1,66 @@
+/* Esconder logo do Jitsi */
+.subject-info-container,
+.subject,
+.watermark {
+  display: none !important;
+}
+
+/* Esconder texto "jitsi" */
+div[class*="subject"] {
+  display: none !important;
+}
+
+/* Esconder watermark */
+[class*="watermark"] {
+  display: none !important;
+}
+
+/* Adicionar logo MA customizada */
+.videoconference_page .header-container::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 50px;
+  background-image: url('/logo.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  z-index: 9999;
+}
+
+/* Adicionar texto "MA" se a logo não carregar */
+.videoconference_page .header-container::after {
+  content: 'MA';
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  position: absolute;
+  left: 80px;
+  top: 20px;
+  z-index: 9999;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Estilizar área do nome da sala */
+.subject-info-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Remover branding do Jitsi */
+.leftwatermark,
+.rightwatermark {
+  display: none !important;
+}
+
+/* Customizar toolbar se necessário */
+.toolbox-content-items {
+  background: rgba(42, 42, 42, 0.95) !important;
+}
